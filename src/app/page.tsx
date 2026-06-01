@@ -12,9 +12,10 @@ const features = [
 export default function OnboardingPage() {
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-md flex-col bg-night">
-      {/* Hero — logo + carro + estradas iluminadas (3.jpeg) */}
-      <div className="relative h-[62svh] min-h-[480px] overflow-hidden">
-        {/* negative top crops the mockup's status bar */}
+      {/* Hero — só logo + carro + estradas. Aspect fixo corta antes do
+          "VAI COM KUENDA" baked-in da imagem (evita duplicação com o body) */}
+      <div className="relative aspect-square overflow-hidden">
+        {/* offset negativo crops o status-bar do mockup */}
         <div className="absolute inset-x-0 -top-14 bottom-0">
           <Image
             src="/kuenda-hero.jpeg"
@@ -25,8 +26,7 @@ export default function OnboardingPage() {
             className="object-cover object-top"
           />
         </div>
-        {/* fade-to-night blending */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-night" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-night" />
       </div>
 
       {/* Body */}
